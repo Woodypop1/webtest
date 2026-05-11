@@ -1,0 +1,396 @@
+@import url('https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Inter:wght@400;700;900&display=swap');
+
+:root {
+  color-scheme: dark;
+  --bg: #090012;
+  --panel: rgba(28, 10, 54, 0.78);
+  --pink: #ff2bd6;
+  --cyan: #00e5ff;
+  --yellow: #ffe45e;
+  --green: #6cff7d;
+  --text: #fff8ff;
+  --muted: #c9b7dc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(255, 43, 214, 0.28), transparent 34rem),
+    radial-gradient(circle at 80% 20%, rgba(0, 229, 255, 0.22), transparent 30rem),
+    linear-gradient(135deg, #080012, #17042a 48%, #05010c);
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(0, 229, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 43, 214, 0.08) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
+}
+
+main {
+  width: min(1160px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 48px 0 72px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+  gap: 42px;
+  align-items: center;
+  min-height: 90vh;
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  color: var(--green);
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-shadow: 0 0 18px rgba(108, 255, 125, 0.7);
+}
+
+h1,
+h2,
+h3,
+.marquee {
+  font-family: 'Black Ops One', 'Inter', sans-serif;
+  letter-spacing: 0.04em;
+}
+
+h1 {
+  margin: 0;
+  max-width: 780px;
+  font-size: clamp(3.3rem, 9vw, 7.4rem);
+  line-height: 0.88;
+  text-transform: uppercase;
+  text-shadow:
+    6px 6px 0 #250050,
+    0 0 34px rgba(255, 43, 214, 0.48);
+}
+
+.intro {
+  max-width: 650px;
+  color: var(--muted);
+  font-size: 1.13rem;
+  line-height: 1.75;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 30px;
+}
+
+.button,
+.arcade-button {
+  border: 0;
+  border-radius: 999px;
+  color: var(--text);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.button {
+  padding: 16px 22px;
+}
+
+.button:hover,
+.arcade-button:hover {
+  transform: translateY(-3px) scale(1.03);
+}
+
+.primary {
+  background: linear-gradient(135deg, var(--pink), #842bff);
+  box-shadow: 0 0 24px rgba(255, 43, 214, 0.55);
+}
+
+.secondary {
+  border: 2px solid var(--cyan);
+  color: var(--cyan);
+  box-shadow: inset 0 0 18px rgba(0, 229, 255, 0.16), 0 0 18px rgba(0, 229, 255, 0.25);
+}
+
+.cabinet {
+  position: relative;
+  padding: 22px;
+  border: 4px solid #3b176c;
+  border-radius: 28px 28px 48px 48px;
+  background: linear-gradient(160deg, #321064, #160527 55%, #2a0a49);
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.48),
+    inset 0 0 0 4px rgba(255, 255, 255, 0.05),
+    0 0 48px rgba(0, 229, 255, 0.18);
+}
+
+.marquee {
+  padding: 16px;
+  border: 3px solid var(--yellow);
+  border-radius: 16px;
+  color: var(--yellow);
+  background: #13001f;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  text-align: center;
+  text-shadow: 0 0 18px rgba(255, 228, 94, 0.8);
+}
+
+.screen {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 320px;
+  margin: 22px 0;
+  padding: 26px;
+  border: 6px solid #090012;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle, rgba(0, 229, 255, 0.28), transparent 32%),
+    linear-gradient(#120923, #05000c);
+  overflow: hidden;
+}
+
+.screen strong {
+  z-index: 1;
+  color: var(--cyan);
+  font-family: 'Black Ops One', sans-serif;
+  font-size: clamp(3rem, 7vw, 5.8rem);
+  text-shadow: 0 0 22px rgba(0, 229, 255, 0.9);
+}
+
+.screen span,
+.screen-label {
+  z-index: 1;
+  margin: 0;
+  color: var(--yellow);
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 0 2px, transparent 2px 7px);
+  opacity: 0.45;
+}
+
+.pixel-runner {
+  position: absolute;
+  bottom: 54px;
+  left: 15%;
+  width: 40px;
+  height: 40px;
+  background: var(--pink);
+  box-shadow:
+    40px 0 0 var(--pink),
+    80px 0 0 var(--cyan),
+    80px -40px 0 var(--cyan),
+    120px 0 0 var(--yellow);
+  animation: run 1.4s steps(4) infinite;
+}
+
+.stars {
+  position: absolute;
+  inset: 18px;
+  background-image: radial-gradient(circle, #fff 1px, transparent 2px);
+  background-size: 36px 34px;
+  animation: drift 6s linear infinite;
+  opacity: 0.45;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+}
+
+.joystick {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #fff, var(--pink) 28%, #790044 70%);
+  box-shadow: 0 10px 0 #17001f, 0 0 22px rgba(255, 43, 214, 0.6);
+}
+
+.arcade-button {
+  min-width: 86px;
+  padding: 18px 20px;
+  font-size: 0.95rem;
+  box-shadow: 0 8px 0 #120018;
+}
+
+.pink {
+  background: var(--pink);
+}
+
+.cyan {
+  background: var(--cyan);
+  color: #031119;
+}
+
+.credits {
+  margin: 22px 0 0;
+  color: var(--muted);
+  text-align: center;
+  font-weight: 900;
+}
+
+.panel,
+.scoreboard {
+  display: grid;
+  grid-template-columns: 0.8fr 1fr;
+  gap: 28px;
+  align-items: start;
+  margin-top: 44px;
+  padding: 32px;
+  border: 1px solid rgba(0, 229, 255, 0.3);
+  border-radius: 28px;
+  background: var(--panel);
+  box-shadow: 0 0 30px rgba(0, 229, 255, 0.1);
+}
+
+h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: 1;
+}
+
+.panel > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 26px;
+}
+
+.card {
+  padding: 28px;
+  border: 1px solid rgba(255, 43, 214, 0.28);
+  border-radius: 24px;
+  background: rgba(14, 3, 29, 0.78);
+  box-shadow: inset 0 0 28px rgba(255, 43, 214, 0.08);
+}
+
+.card span {
+  font-size: 2.4rem;
+}
+
+.card h3 {
+  margin: 18px 0 10px;
+  color: var(--cyan);
+  font-size: 1.35rem;
+}
+
+.card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.scoreboard ol {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.scoreboard li {
+  display: grid;
+  grid-template-columns: 52px 1fr auto;
+  gap: 16px;
+  align-items: center;
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.scoreboard span {
+  color: var(--pink);
+  font-weight: 900;
+}
+
+.scoreboard em {
+  color: var(--yellow);
+  font-style: normal;
+  font-weight: 900;
+}
+
+@keyframes run {
+  50% {
+    transform: translateX(70px) translateY(-10px);
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translateX(-36px);
+  }
+}
+
+@media (max-width: 860px) {
+  .hero,
+  .panel,
+  .scoreboard,
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: auto;
+  }
+
+  main {
+    padding-top: 28px;
+  }
+}
+
+@media (max-width: 540px) {
+  .controls {
+    gap: 12px;
+  }
+
+  .arcade-button {
+    min-width: 72px;
+    padding: 15px 14px;
+  }
+
+  .scoreboard li {
+    grid-template-columns: 42px 1fr;
+  }
+
+  .scoreboard em {
+    grid-column: 2;
+  }
+}
