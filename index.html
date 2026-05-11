@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Neon Quest Arcade is a retro game-style landing page with high scores, power-ups, and an interactive arcade cabinet."
+    />
+    <title>Neon Quest Arcade</title>
+    <link rel="stylesheet" href="src/styles.css" />
+    <script defer src="src/main.js"></script>
+  </head>
+  <body>
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Open beta weekend</p>
+          <h1>Enter the glow-grid and outrun the boss wave.</h1>
+          <p class="intro">
+            Neon Quest Arcade is a punchy retro game landing page with chunky pixels,
+            electric gradients, high-score drama, and one very impatient start button.
+          </p>
+          <div class="hero-actions">
+            <a href="#play" class="button primary">Start Game</a>
+            <a href="#scores" class="button secondary">View Scores</a>
+          </div>
+        </div>
+
+        <section class="cabinet" aria-label="Interactive arcade machine demo">
+          <div class="marquee">NEON QUEST</div>
+          <div class="screen">
+            <div class="scanlines"></div>
+            <div class="pixel-runner"></div>
+            <div class="stars"></div>
+            <p class="screen-label" id="machine-status">READY PLAYER 1</p>
+            <strong id="combo-score">1,280</strong>
+            <span>combo points</span>
+          </div>
+          <div class="controls">
+            <button class="joystick" type="button" aria-label="Arcade joystick"></button>
+            <button class="arcade-button pink" type="button" id="play-button">PLAY</button>
+            <button class="arcade-button cyan" type="button" id="coin-button">COIN</button>
+          </div>
+          <p class="credits">Credits: <span id="credits-count">3</span></p>
+        </section>
+      </section>
+
+      <section class="panel" id="play">
+        <div>
+          <p class="eyebrow">Mission briefing</p>
+          <h2>Three lanes. Zero brakes. Infinite neon.</h2>
+        </div>
+        <p>
+          Dodge laser gates, collect glitch coins, and keep your combo alive across a
+          city-sized circuit board. Every run gets faster until only the sharpest reflexes remain.
+        </p>
+      </section>
+
+      <section class="cards" aria-label="Power ups">
+        <article class="card">
+          <span>⚡</span>
+          <h3>Turbo Dash</h3>
+          <p>Chain perfect jumps and blast through neon gates for bonus multipliers.</p>
+        </article>
+        <article class="card">
+          <span>🛡️</span>
+          <h3>Pixel Shield</h3>
+          <p>Catch the shield orb to survive one hit from rogue drones or laser walls.</p>
+        </article>
+        <article class="card">
+          <span>🧲</span>
+          <h3>Coin Magnet</h3>
+          <p>Pull chrome coins from every lane while your combo counter keeps climbing.</p>
+        </article>
+      </section>
+
+      <section class="scoreboard" id="scores">
+        <div>
+          <p class="eyebrow">Leaderboard</p>
+          <h2>Current high scores</h2>
+        </div>
+        <ol>
+          <li><span>01</span><strong>VEX</strong><em>982,440</em></li>
+          <li><span>02</span><strong>KAI</strong><em>851,900</em></li>
+          <li><span>03</span><strong>NOVA</strong><em>740,120</em></li>
+          <li><span>04</span><strong>BYTE</strong><em>690,005</em></li>
+        </ol>
+      </section>
+    </main>
+  </body>
+</html>
